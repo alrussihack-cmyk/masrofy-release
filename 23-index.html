@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصروفي — تطبيق تسجيل المصاريف بالصوت</title>
+<meta name="description" content="مصروفي: تطبيق أندرويد مجاني بيسجّل مصاريفك من صوتك بالعامية المصرية، ويصنّفها ويحسبها لك يوم بيوم، مع ميزانية وتقارير وتنبيهات. تحميل مباشر لملف APK.">
+<meta name="theme-color" content="#0E766D">
+<meta property="og:title" content="مصروفي — تطبيق تسجيل المصاريف بالصوت">
+<meta property="og:description" content="قول صرفت كام… وخلاص. تطبيق أندرويد مجاني لتسجيل المصاريف بالعامية المصرية.">
+<meta property="og:image" content="icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cairo;src:url(cairo-arabic-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  --teal:#0E766D; --teal-deep:#0B5E57; --teal-night:#082F2B; --amber:#F49E0B;
+  --mint:#E4F0EC; --paper:#F5F4EF; --ink:#0F3A34; --body:#2F4A46; --muted:#5F6E6B; --line:#E0DDD3;
+  --shadow:0 2px 4px rgba(8,47,43,.08),0 24px 48px -16px rgba(8,47,43,.35);
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.8;font-weight:500;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,28px) 40px}
+/* ---------- header ---------- */
+.top{padding:26px 0 6px}
+.appcol{display:flex;align-items:center;gap:14px;justify-content:flex-start}
+.appicon{width:74px;height:74px;border-radius:18px;box-shadow:var(--shadow);background:#fff}
+.head-txt h1{margin:0;font-size:26px;line-height:1.2;font-weight:800;color:var(--ink)}
+.head-txt p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.install{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;height:52px;border-radius:999px;background:var(--teal-deep);color:#fff;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 10px 24px -12px rgba(11,94,87,.9)}
+.install:hover{background:var(--teal)}
+.install svg{width:20px;height:20px;flex:0 0 auto}
+.fine{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.fine + .fine{margin-top:2px}
+/* ---------- carousel ---------- */
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 6px;margin:0 calc(-1 * clamp(16px,4vw,28px));padding-inline:clamp(16px,4vw,28px);scrollbar-width:thin}
+.strip::-webkit-scrollbar{height:6px}
+.strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.card{flex:0 0 auto;width:min(74vw,268px);scroll-snap-align:center;background:linear-gradient(165deg,#0C6B62,#082F2B);border-radius:20px;padding:14px 14px 0;color:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.card .tag{display:inline-block;font-size:10.5px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.14);color:#DFF3EF;margin-bottom:8px}
+.card h3{margin:0;font-size:15.5px;font-weight:800;line-height:1.45}
+.card p{margin:4px 0 12px;font-size:11.5px;line-height:1.6;color:#BFE0DB}
+.card img{display:block;width:100%;border-radius:12px 12px 0 0;border:1px solid rgba(255,255,255,.16);border-bottom:0;box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+/* ---------- sections ---------- */
+.sec{margin-top:34px}
+.sec h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:19px;font-weight:800;color:var(--ink)}
+.sec h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--amber);display:inline-block}
+.sec p{margin:0 0 12px;color:var(--body);font-size:15px}
+ul.feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.feats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--body)}
+ul.feats li b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.facts dt{font-size:11.5px;color:var(--muted);margin:0}
+.facts dd{margin:1px 0 0;font-size:14.5px;font-weight:700;color:var(--ink)}
+.newlist{margin:0;padding-inline-start:20px;color:var(--body);font-size:14.5px}
+.newlist li{margin-bottom:6px}
+.honest{background:var(--mint);border:1px solid #CFE4DE;border-radius:16px;padding:14px 16px;color:#124A44;font-size:14px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 52px 12px 14px;font-size:14.5px;color:var(--body)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;right:12px;top:11px;width:26px;height:26px;border-radius:99px;background:var(--teal);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.steps li b{display:block;color:var(--ink);margin-bottom:1px}
+.cta{display:block;margin:18px 0 0;text-align:center;background:var(--teal-deep);color:#fff;text-decoration:none;border-radius:999px;height:50px;line-height:50px;font-weight:800;font-size:16px}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact a{flex:1 1 150px;text-align:center;text-decoration:none;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14.5px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.contact a.wa{background:#0E766D;color:#fff;border-color:#0E766D}
+footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 0;text-align:center;color:var(--muted);font-size:12.5px}
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  body{font-size:17px}
+  .top{padding-top:40px}
+  .appcol{gap:18px}
+  .appicon{width:92px;height:92px;border-radius:22px}
+  .head-txt h1{font-size:34px}
+  .head-txt p{font-size:16px}
+  .install{height:56px;font-size:18px;max-width:520px;margin-inline:auto}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;gap:16px;margin:0;padding:24px 0 6px}
+  .card{width:auto}
+  .sec{margin-top:44px}
+  .sec h2{font-size:22px}
+  .sec p{font-size:16px}
+  ul.feats{grid-template-columns:1fr 1fr;gap:12px}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .cta{max-width:420px;margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="appcol">
+      <img class="appicon" src="icon-192.png" alt="أيقونة تطبيق مصروفي" width="74" height="74">
+      <div class="head-txt">
+        <h1>مصروفي</h1>
+        <p>تسجيل المصاريف بالصوت بالعامية المصرية</p>
+      </div>
+    </div>
+
+    <a class="install" href="https://github.com/alrussihack-cmyk/masrofy-release/releases/latest/download/masrofy-1.3.10.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      تثبيت
+    </a>
+    <p class="fine">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
+    <p class="fine">التطبيق مش متاح على Google Play حاليًا، والتحميل من الصفحة دي هو المصدر الرسمي.</p>
+  </header>
+
+  <div class="strip" role="list" aria-label="شاشات من التطبيق">
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">الشاشة الرئيسية</span>
+      <h3>شهرك كله قدامك</h3>
+      <p>إجمالي الشهر، وصرفت النهارده كام، ومتوسطك اليومي.</p>
+      <img src="home.webp" alt="الشاشة الرئيسية في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">العمليات</span>
+      <h3>كل مصروف في مكانه</h3>
+      <p>مرتّبة بالأيام، ولكل مصروف تصنيفه وملاحظته.</p>
+      <img src="home-list.webp" alt="قائمة المصاريف في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">الميزانية</span>
+      <h3>تنبيه قبل ما تعدّيها</h3>
+      <p>ميزانية للشهر ولكل تصنيف، وتنبيه عند 80%.</p>
+      <img src="budget.webp" alt="شاشة الميزانية في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">التقارير</span>
+      <h3>تقارير من أول نظرة</h3>
+      <p>رسم لكل يوم، وأعلى يوم صرفت فيه، وأكتر تصنيف.</p>
+      <img src="reports.webp" alt="شاشة التقارير في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">التصنيفات</span>
+      <h3>التصنيفات على مزاجك</h3>
+      <p>11 تصنيف جاهز، تعدّلهم أو تعمل تصنيف جديد.</p>
+      <img src="more-cats.webp" alt="شاشة التصنيفات في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">المزيد</span>
+      <h3>كل الإعدادات في مكان</h3>
+      <p>الميزانية، التصدير، التنبيهات، والعملات.</p>
+      <img src="more.webp" alt="شاشة المزيد في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">أول ما تفتحه</span>
+      <h3>قول صرفت كام وخلاص</h3>
+      <p>شاشة افتتاح سريعة، وبعدها تبدأ تسجّل.</p>
+      <img src="welcome-1.webp" alt="شاشة الترحيب في مصروفي" loading="lazy">
+    </figure>
+    <figure class="card" role="listitem" style="margin:0">
+      <span class="tag">بعد الحفظ</span>
+      <h3>راجع قبل ما تحفظ</h3>
+      <p>المبلغ والتصنيف والتاريخ بيتعرضوا عليك الأول.</p>
+      <img src="add-ready.webp" alt="شاشة تأكيد المصروف في مصروفي" loading="lazy">
+    </figure>
+  </div>
+
+  <section class="sec">
+    <h2>لمحة عن هذا التطبيق</h2>
+    <p>مصروفي تطبيق أندرويد بيسجّل مصاريفك من صوتك بالعامية المصرية، ويصنّفها ويحسبها لك يوم بيوم، وفيه ميزانية وتقارير وتنبيهات. الواجهة عربي من اليمين للشمال.</p>
+    <p>كل بياناتك — المصاريف والميزانيات — متخزنة على موبايلك، ومش بتترفع على أي سيرفر.</p>
+  </section>
+
+  <section class="sec">
+    <h2>اللي جوه التطبيق</h2>
+    <ul class="feats">
+      <li><b>قول المصروف بصوتك</b>دوس على الميكروفون وقول «صرفت 85 على غدا كشري»، وتراجع المبلغ والتصنيف قبل الحفظ.</li>
+      <li><b>بأي عملة، والحساب بالجنيه</b>الدولار واليورو والريال والدرهم والإسترليني، بالسعر اللي انت حدّدته.</li>
+      <li><b>شهرك كله قدامك</b>إجمالي الشهر، وصرفت النهارده كام، ومتوسطك اليومي، وكل تصنيف بنسبته.</li>
+      <li><b>ميزانية تنبّهك</b>ميزانية للشهر ولكل تصنيف، وتنبيه لما توصل 80%، وبعدين لما تعدّيها.</li>
+      <li><b>تقارير تفهمها</b>رسم لكل يوم في الشهر، وأعلى يوم صرفت فيه، وأكتر تصنيف بتصرف عليه.</li>
+      <li><b>التصنيفات على مزاجك</b>11 تصنيف جاهز، تعدّل الاسم والأيقونة واللون، وتضيف تصنيف جديد.</li>
+      <li><b>تنبيهات في وقتها</b>تنبيه يومي تحدّد وقته، وملخص أسبوعي كل جمعة، وتنبيه لما تصرف أكتر من متوسطك.</li>
+      <li><b>فاتح أو داكن أو تلقائي</b>اختار المظهر اللي يريّح عينك.</li>
+      <li><b>بياناتك ملكك، صدّرها</b>ملف Excel / CSV أو تقرير PDF، ونسخة احتياطية واسترجاع من جوه التطبيق.</li>
+      <li><b>الفقاعة العائمة</b>سجّل المصروف من فوق أي تطبيق من غير ما تفتح مصروفي.</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>ما الجديد</h2>
+    <p><b>الإصدار 1.3.10</b></p>
+    <ul class="newlist">
+      <li>بنسجّل دلوقتي مدة كل جلسة استخدام والشاشات اللي فتحتها، من غير أي اسم ولا محتوى مصاريفك، عشان نحسّن التطبيق.</li>
+      <li>التحديث بينزل من جوه التطبيق زي المرة اللي فاتت: دوس «حدّث الآن» وبعدها «تثبيت».</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>بيانات التطبيق</h2>
+    <dl class="facts">
+      <div><dt>الإصدار</dt><dd>1.3.10</dd></div>
+      <div><dt>الحجم</dt><dd>5.5 ميجا</dd></div>
+      <div><dt>النظام</dt><dd>أندرويد</dd></div>
+      <div><dt>آخر تحديث</dt><dd>6 ديسمبر 2026</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h2>الخصوصية والإعلانات</h2>
+    <div class="honest">
+      <p style="margin:0 0 8px">مصروفي مجاني وهيفضل مجاني. كل بياناتك بتتخزن على موبايلك بس ومش بتترفع على أي سيرفر، فأنت اللي متحكم فيها.</p>
+      <p style="margin:0">التطبيق بيعرض إعلانات من Google، وتقدر تقفلها من «الإعدادات» جوه التطبيق في أي وقت، والتطبيق هيفضل شغال عادي.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>ثبّته في دقيقة</h2>
+    <ol class="steps">
+      <li><b>نزّل الملف</b>دوس على زر التحميل فوق واستنى لحد ما ينزل.</li>
+      <li><b>افتحه وفعّل التثبيت</b>لو الموبايل سألك، اسمح بـ«التثبيت من مصادر غير معروفة» للمتصفح اللي نزّلت منه.</li>
+      <li><b>افتح مصروفي</b>اسمح بالميكروفون، وقول «صرفت 50 على غدا».</li>
+    </ol>
+    <a class="cta" href="https://github.com/alrussihack-cmyk/masrofy-release/releases/latest/download/masrofy-1.3.10.apk">حمّل مصروفي 1.3.10</a>
+  </section>
+
+  <section class="sec">
+    <h2>دعم التطبيق</h2>
+    <p>عندك سؤال أو مشكلة في مصروفي؟ كلّمنا.</p>
+    <div class="contact">
+      <a class="wa" href="https://wa.me/201283806118">واتساب</a>
+      <a href="mailto:masrofy.eg@gmail.com">masrofy.eg@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    مصروفي © 2026 · تطبيق أندرويد لتسجيل المصاريف بالصوت
+  </footer>
+</div>
+</body>
+</html>
