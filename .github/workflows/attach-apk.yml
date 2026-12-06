@@ -1,0 +1,26 @@
+name: attach-apk
+on:
+  push:
+    paths:
+      - '.github/workflows/attach-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch APK
+        run: |
+          set -e
+          curl -fsSL https://masrofy-eg.web.app/downloads/masrofy-app.bin -o masrofy-1.3.10.apk
+          ls -l masrofy-1.3.10.apk
+          sha256sum masrofy-1.3.10.apk
+      - name: Replace release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release delete-asset v1.3.10 12-masrofy-1.3.10.apk -y || true
+          gh release upload v1.3.10 masrofy-1.3.10.apk --clobber
+          gh release view v1.3.10 --json assets --jq '.assets[] | "\(.name) \(.size)"'
